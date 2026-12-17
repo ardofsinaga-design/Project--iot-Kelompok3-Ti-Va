@@ -1,0 +1,88 @@
+[
+ {
+  "id": "tab1",
+  "type": "tab",
+  "label": "Penyiraman MQTT"
+ },
+ {
+  "id": "brk1",
+  "type": "mqtt-broker",
+  "name": "HiveMQ",
+  "broker": "broker.hivemq.com",
+  "port": "1883",
+  "clientid": "",
+  "autoConnect": true,
+  "usetls": false,
+  "protocolVersion": "4",
+  "keepalive": "60",
+  "cleansession": true
+ },
+ {
+  "id": "db1",
+  "type": "MySQLdatabase",
+  "name": "MySQL XAMPP",
+  "host": "127.0.0.1",
+  "port": "3306",
+  "db": "penyiraman",
+  "tz": "",
+  "charset": "UTF8"
+ },
+ {
+  "id": "in1",
+  "type": "mqtt in",
+  "z": "tab1",
+  "name": "Data ESP32",
+  "topic": "kelompok3/project-iot/data",
+  "qos": "0",
+  "datatype": "json",
+  "broker": "brk1",
+  "inputs": 0,
+  "x": 130,
+  "y": 120,
+  "wires": [
+   [
+    "fn1",
+    "dbg1"
+   ]
+  ]
+ },
+ {
+  "id": "fn1",
+  "type": "function",
+  "z": "tab1",
+  "name": "Siapkan query",
+  "func": "const d = msg.payload;\nif (typeof d !== \"object\" || d === null || (d.pompa !== 0 && d.pompa !== 1)) return null;\n\n// Simpan tiap 10 detik, atau langsung saat status pompa berubah\nconst now = Date.now();\nif (now - (context.get(\"waktu\") || 0) < 10000 && d.pompa === context.get(\"pompa\")) return null;\ncontext.set(\"waktu\", now);\ncontext.set(\"pompa\", d.pompa);\n\nlet status = \"Normal\";\nif (d.kelembapan === null) status = \"Sensor tanah error\";\nelse if (d.suhu === null) status = \"Sensor suhu error\";\n\nmsg.topic = \"INSERT INTO data_sensor (suhu, kelembapan, pompa, status) VALUES (?,?,?,?)\";\nmsg.payload = [d.suhu, d.kelembapan, d.pompa, status];\nreturn msg;",
+  "outputs": 1,
+  "x": 340,
+  "y": 120,
+  "wires": [
+   [
+    "sql1"
+   ]
+  ]
+ },
+ {
+  "id": "sql1",
+  "type": "mysql",
+  "z": "tab1",
+  "mydb": "db1",
+  "name": "Simpan ke MySQL",
+  "x": 550,
+  "y": 120,
+  "wires": [
+   []
+  ]
+ },
+ {
+  "id": "dbg1",
+  "type": "debug",
+  "z": "tab1",
+  "name": "Lihat data",
+  "active": true,
+  "tosidebar": true,
+  "complete": "payload",
+  "x": 330,
+  "y": 200,
+  "wires": []
+ }
+]

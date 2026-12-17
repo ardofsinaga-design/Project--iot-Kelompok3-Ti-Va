@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kebun Pintar, Kelompok 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--krem:#fbf6ea;--kartu:#fffdf7;--teks:#2b2a1f;--redup:#6f6b57;--hijau:#2f6b3a;--hijau2:#43ad68;--emas:#f2b632;--bata:#d9683b;--garis:#eadfc6}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--krem:#18200f;--kartu:#222c17;--teks:#f6efd9;--redup:#b9b393;--hijau:#8fd08f;--garis:#37442a}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--krem);color:var(--teks);font:17px/1.65 Nunito,"Segoe UI",sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.15;margin:0}
+a{color:inherit}
+.wadah{max-width:1080px;margin:auto;padding:0 20px}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--krem) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--garis)}
+header .wadah{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 20px Fraunces,serif;color:var(--hijau);text-decoration:none}
+header nav{display:flex;gap:22px;align-items:center}
+header nav a{text-decoration:none;font-weight:600;color:var(--redup)}
+.tombol{display:inline-block;background:var(--hijau2);color:#10240f!important;font-weight:800;padding:13px 26px;border-radius:40px;text-decoration:none;box-shadow:0 6px 0 #2f8a4d;transition:transform .15s}
+.tombol:hover{transform:translateY(2px)}
+.tombol.kecil{padding:8px 18px;box-shadow:none}
+.tombol.garis{background:transparent;color:var(--teks)!important;border:2px solid var(--hijau);box-shadow:none}
+.hero{padding:48px 0 24px}
+.hero .wadah{display:grid;grid-template-columns:1fr 1.05fr;gap:36px;align-items:center}
+.label{display:inline-block;background:var(--emas);color:#3b2b00;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;padding:5px 14px;border-radius:20px}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800;margin:16px 0}
+h1 em{color:var(--bata);font-style:normal}
+.hero p{color:var(--redup);max-width:46ch}
+.aksi{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}
+#live{display:inline-flex;gap:10px;align-items:center;background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:10px 16px;font-weight:600}
+#live i{width:10px;height:10px;border-radius:50%;background:#b8b29a}
+#live.on i{background:var(--hijau2);box-shadow:0 0 0 4px rgba(67,173,104,.25)}
+.hero svg{width:100%;height:auto;border-radius:28px;display:block;box-shadow:0 20px 40px rgba(60,50,10,.15)}
+section{padding:64px 0}
+section h2{font-size:clamp(26px,3.6vw,38px);font-weight:800;text-align:center}
+.sub{text-align:center;color:var(--redup);max-width:56ch;margin:10px auto 36px}
+.kisi{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:20px;padding:24px}
+.kartu h3{font-size:20px;margin:12px 0 6px}.kartu p{margin:0;color:var(--redup);font-size:15.5px}
+.badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:800 20px Fraunces,serif;background:var(--emas);color:#3b2b00}
+.badge.bata{background:var(--bata);color:#fff}
+.gelap{background:var(--hijau);color:#f6efd9}
+.gelap .sub{color:#d3e5c6}
+.gelap h2{color:#fff}
+.angka .kartu{background:rgba(255,255,255,.1);border:0;text-align:center}
+.angka strong{display:block;font:800 44px Fraunces,serif;color:var(--emas)}
+.angka span{color:#e6f1dc;font-size:15px}
+.chip{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip span{background:var(--kartu);border:1px solid var(--garis);padding:9px 18px;border-radius:30px;font-weight:600}
+.cta{text-align:center}
+footer{border-top:1px solid var(--garis);padding:24px 0;text-align:center;color:var(--redup);font-size:14px}
+@media(max-width:820px){.hero .wadah{grid-template-columns:1fr}header nav a:not(.tombol){display:none}}
+/* ===== Aurora ===== */
+:root{--dasar:#f3f8e6;--kaca:rgba(255,255,255,.58);--tepi:rgba(255,255,255,.75)}
+@media(prefers-color-scheme:dark){:root{--dasar:#0b1810;--kaca:rgba(24,44,30,.55);--tepi:rgba(255,255,255,.10)}}
+body{background:var(--dasar)}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(40% 35% at 15% 20%,rgba(67,173,104,.55),transparent 70%),
+  radial-gradient(35% 35% at 82% 15%,rgba(242,182,50,.45),transparent 70%),
+  radial-gradient(45% 40% at 70% 78%,rgba(95,208,192,.45),transparent 70%),
+  radial-gradient(35% 35% at 18% 85%,rgba(182,227,107,.5),transparent 70%);
+ animation:aurora 22s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(4%,3%,0) rotate(6deg) scale(1.08)}}
+@media(prefers-color-scheme:dark){body::before{opacity:.8}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+.kartu,#live,.chip span{background:var(--kaca);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--tepi)}
+header{background:var(--kaca);border-bottom:1px solid var(--tepi)}
+.gelap{background:linear-gradient(135deg,rgba(47,107,58,.93),rgba(24,122,112,.9));color:#f6efd9}
+.gelap .kartu{border:1px solid rgba(255,255,255,.18)}
+.hero svg{border:3px solid var(--tepi)}
+footer{border-color:var(--tepi)}
+</style>
+</head>
+<body>
+<header><div class="wadah"><a class="logo" href="#">Kebun Pintar</a>
+<nav><a href="#masalah">Masalah</a><a href="#cara">Cara kerja</a><a href="#teknologi">Teknologi</a><a class="tombol kecil" href="index.html">Dashboard</a></nav></div></header>
+
+<div class="hero"><div class="wadah">
+<div>
+  <span class="label">Greenhouse pintar</span>
+  <h1>Tanaman tumbuh, <em>petani tenang.</em></h1>
+  <p>Sensor membaca tanah, pompa menyiram sendiri. Petani cukup memantau suhu dan kelembapan kebun dari dashboard, tanpa harus selalu berada di lahan.</p>
+  <div class="aksi"><a class="tombol" href="index.html">Buka dashboard</a><a class="tombol garis" href="#cara">Lihat cara kerjanya</a></div>
+  <div id="live" role="status"><i></i><span>Menghubungi kebun...</span></div>
+</div>
+<svg viewBox="0 0 520 420" role="img" aria-label="Ilustrasi petani memantau greenhouse lewat ponsel">
+  <defs>
+    <linearGradient id="langit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b8"/><stop offset="1" stop-color="#d8f0ff"/></linearGradient>
+    <symbol id="tunas" viewBox="-14 -20 28 24"><path d="M0 3C-14 3-14-10-12-13-3-13 0-6 0 3z" fill="#3c9c4c"/><path d="M0 3C14 3 14-14 12-17 3-16 0-8 0 3z" fill="#62c257"/></symbol>
+  </defs>
+  <rect width="520" height="420" fill="url(#langit)"/>
+  <g stroke="#f2b632" stroke-width="5" stroke-linecap="round"><path d="M400 28v-14M400 152v14M338 90h-14M476 90h14M356 46l-10-10M444 134l10 10M444 46l10-10M356 134l-10 10"/></g>
+  <circle cx="400" cy="90" r="42" fill="#ffd25a"/>
+  <path d="M0 300Q110 230 230 290T520 270V420H0z" fill="#9ed17b"/>
+  <path d="M0 330Q150 280 300 320T520 305V420H0z" fill="#6fb85b"/>
+  <g>
+    <path d="M318 345V285Q395 215 472 285V345z" fill="#fff" fill-opacity=".55" stroke="#2f6b4f" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M395 232V345M356 252V345M434 252V345M318 300H472" stroke="#2f6b4f" stroke-width="2.5" fill="none"/>
+    <use href="#tunas" x="332" y="318" width="26" height="22"/><use href="#tunas" x="375" y="318" width="26" height="22"/><use href="#tunas" x="418" y="318" width="26" height="22"/>
+    <rect x="388" y="270" width="14" height="14" rx="3" fill="#3b86d6"/>
+  </g>
+  <rect y="345" width="520" height="75" fill="#8a5a3b"/>
+  <g stroke="#a87650" stroke-width="3" fill="none"><path d="M0 372Q260 360 520 372M0 398Q260 388 520 398"/></g>
+  <g>
+    <use href="#tunas" x="12" y="352" width="34" height="30"/><use href="#tunas" x="70" y="352" width="34" height="30"/><use href="#tunas" x="250" y="352" width="34" height="30"/><use href="#tunas" x="320" y="352" width="34" height="30"/><use href="#tunas" x="400" y="352" width="34" height="30"/><use href="#tunas" x="470" y="352" width="34" height="30"/>
+    <use href="#tunas" x="30" y="380" width="42" height="36"/><use href="#tunas" x="150" y="380" width="42" height="36"/><use href="#tunas" x="280" y="380" width="42" height="36"/><use href="#tunas" x="370" y="380" width="42" height="36"/><use href="#tunas" x="460" y="380" width="42" height="36"/>
+  </g>
+  <!-- petani -->
+  <g>
+    <ellipse cx="185" cy="352" rx="46" ry="7" fill="#000" opacity=".18"/>
+    <rect x="164" y="286" width="17" height="52" fill="#2d4a73"/><rect x="189" y="286" width="17" height="52" fill="#2d4a73"/>
+    <rect x="160" y="334" width="25" height="14" rx="5" fill="#5b3a22"/><rect x="186" y="334" width="25" height="14" rx="5" fill="#5b3a22"/>
+    <rect x="158" y="205" width="54" height="92" rx="14" fill="#3b6ea5"/>
+    <path d="M158 218q27-20 54 0v26H158z" fill="#e07a4f"/>
+    <path d="M222 222l12 52" stroke="#e8b48a" stroke-width="12" stroke-linecap="round"/>
+    <path d="M162 224L130 252" stroke="#e8b48a" stroke-width="12" stroke-linecap="round"/>
+    <rect x="108" y="232" width="26" height="42" rx="5" fill="#1d3327" transform="rotate(-18 121 253)"/>
+    <rect x="112" y="237" width="18" height="30" rx="3" fill="#43ad68" transform="rotate(-18 121 253)"/>
+    <path d="M115 253l5 5 9-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" transform="rotate(-18 121 253)"/>
+    <rect x="178" y="196" width="14" height="14" fill="#e8b48a"/>
+    <circle cx="185" cy="182" r="24" fill="#e8b48a"/>
+    <circle cx="177" cy="184" r="2.6" fill="#2b2a1f"/><circle cx="194" cy="184" r="2.6" fill="#2b2a1f"/>
+    <path d="M177 194q8 7 16 0" stroke="#2b2a1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <path d="M160 170q25-40 50 0z" fill="#f2c94c"/><rect x="160" y="162" width="50" height="8" fill="#b5651d"/>
+    <ellipse cx="185" cy="170" rx="46" ry="9" fill="#f2c94c"/><ellipse cx="185" cy="172" rx="46" ry="5" fill="#d9a920" opacity=".5"/>
+  </g>
+  <g fill="#fff" opacity=".9"><ellipse cx="90" cy="70" rx="34" ry="12"/><ellipse cx="116" cy="62" rx="24" ry="12"/><ellipse cx="250" cy="48" rx="28" ry="10"/><ellipse cx="270" cy="42" rx="18" ry="9"/></g>
+</svg>
+</div></div>
+
+<section id="masalah"><div class="wadah">
+  <h2>Kerja petani seharusnya lebih ringan</h2>
+  <p class="sub">Menyiram secara manual terlihat sederhana, tetapi dilakukan setiap hari dan sangat bergantung pada perkiraan.</p>
+  <div class="kisi">
+    <div class="kartu"><div class="badge bata">1</div><h3>Menyita tenaga</h3><p>Petani harus datang ke lahan atau greenhouse setiap hari hanya untuk menyiram.</p></div>
+    <div class="kartu"><div class="badge bata">2</div><h3>Waktu hanya perkiraan</h3><p>Tanaman bisa kekurangan atau kelebihan air karena kondisi tanah tidak diukur.</p></div>
+    <div class="kartu"><div class="badge bata">3</div><h3>Sulit dipantau jauh</h3><p>Saat petani tidak di lokasi, kondisi suhu dan tanah tidak diketahui.</p></div>
+  </div>
+</div></section>
+
+<section id="cara" class="gelap"><div class="wadah">
+  <h2>Bagaimana sistem ini bekerja</h2>
+  <p class="sub">Empat langkah otomatis, dari membaca tanah sampai dilihat petani di layar.</p>
+  <div class="kisi">
+    <div class="kartu" style="background:rgba(255,255,255,.1);border:0"><div class="badge">1</div><h3>Sensor membaca</h3><p style="color:#e6f1dc">DHT11 mengukur suhu udara, sensor tanah mengukur kelembapan.</p></div>
+    <div class="kartu" style="background:rgba(255,255,255,.1);border:0"><div class="badge">2</div><h3>ESP32 memutuskan</h3><p style="color:#e6f1dc">Pompa menyala saat tanah kering dan mati saat sudah cukup basah.</p></div>
+    <div class="kartu" style="background:rgba(255,255,255,.1);border:0"><div class="badge">3</div><h3>Data dikirim</h3><p style="color:#e6f1dc">Lewat MQTT ke Node-RED, lalu disimpan di database MySQL.</p></div>
+    <div class="kartu" style="background:rgba(255,255,255,.1);border:0"><div class="badge">4</div><h3>Petani memantau</h3><p style="color:#e6f1dc">Dashboard menampilkan kondisi greenhouse dan grafik riwayat.</p></div>
+  </div>
+  <div class="kisi angka" style="margin-top:28px">
+    <div class="kartu"><strong>40%</strong><span>Pompa menyala di bawah</span></div>
+    <div class="kartu"><strong>50%</strong><span>Pompa mati mulai</span></div>
+    <div class="kartu"><strong>30 dtk</strong><span>Batas sekali menyiram</span></div>
+    <div class="kartu"><strong>2 dtk</strong><span>Sensor dibaca tiap</span></div>
+  </div>
+</div></section>
+
+<section id="teknologi"><div class="wadah">
+  <h2>Teknologi yang dipakai</h2>
+  <p class="sub">Komponen murah dan mudah ditemukan, sehingga bisa dikembangkan untuk lahan lain.</p>
+  <div class="chip"><span>ESP32</span><span>Sensor suhu DHT11</span><span>Sensor kelembapan tanah</span><span>Relay dan pompa air</span><span>LCD I2C 16x2</span><span>MQTT (HiveMQ)</span><span>Node-RED</span><span>MySQL</span><span>Blynk</span></div>
+</div></section>
+
+<section class="cta" style="padding-top:0"><div class="wadah">
+  <h2>Lihat kebun sekarang</h2>
+  <p class="sub">Buka dashboard untuk melihat suhu, kelembapan tanah, status pompa, dan grafik.</p>
+  <a class="tombol" href="index.html">Buka dashboard</a>
+</div></section>
+
+<footer><div class="wadah">Pengembangan Sistem Monitoring Suhu dan Penyiraman Tanaman Otomatis Berbasis Internet of Things untuk Mempermudah Pekerjaan Petani<br>Kelompok 3</div></footer>
+
+<script>
+(async () => {
+  const live = document.getElementById("live"), isi = live.querySelector("span");
+  try {
+    const res = await fetch("data.php", { cache: "no-store" });
+    const d = (await res.json())[0];
+    if (!d) throw new Error();
+    const on = d.umur <= 30;
+    live.classList.toggle("on", on);
+    isi.textContent = (on ? "Kebun terhubung: " : "Data terakhir: ") + (d.suhu ?? "--") + " °C, tanah " + (d.kelembapan ?? "--") + "%, pompa " + (Number(d.pompa) ? "menyala" : "mati");
+  } catch (e) {
+    isi.textContent = "Data kebun belum tersedia";
+  }
+})();
+</script>
+</body>
+</html>
